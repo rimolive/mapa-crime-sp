@@ -2,3 +2,11 @@ _site/
 node_modules/
 playwright-report/
 test-results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+.venv/
+build/
+dist/
+ssp-scraper/dados_ssp_sp_poo/
