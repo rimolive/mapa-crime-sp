@@ -9,3 +9,16 @@ body {
 div.row#whole_page {
 	height: 100%
 }
+
+#mapid {
+	width: 100%;
+	height: min(70vh, 640px);
+	min-height: 420px;
+}
+
+@media (max-width: 767px) {
+	#mapid {
+		height: 60vh;
+		min-height: 360px;
+	}
+}

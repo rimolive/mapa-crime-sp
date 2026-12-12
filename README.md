@@ -16,3 +16,28 @@ Como posso contribuir?
 ----------------------
 Criando uma issue reportando qualquer error (seja na página ou nos dados) ou enviando
 Pull Requests com melhorias.
+
+Como executar os testes de navegação
+------------------------------------
+Os testes usam Playwright e iniciam o site Jekyll localmente. É necessário ter Node.js 20+
+e Ruby 3.1+ com Bundler instalados. Os testes acessam os recursos de mapa/CDN pela internet.
+
+Na primeira execução, instale as dependências:
+
+```sh
+bundle install
+npm ci
+npx playwright install chromium
+```
+
+Execute os testes sempre que quiser validar a navegação e o mapa:
+
+```sh
+npm test
+```
+
+Para executar os testes em modo interativo:
+
+```sh
+npm run test:ui
+```

@@ -1,0 +1,11 @@
+{
+  "name": "mapa-crime-sp",
+  "private": true,
+  "scripts": {
+    "test": "playwright test",
+    "test:ui": "playwright test --ui"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

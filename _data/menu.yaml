@@ -1,11 +1,11 @@
 mapacrimesp:
   - title: Mapa
-    url: /mapa-crime-sp/
+    url: /
   - title: Análise
-    url: analise
+    url: /analise
   - title: Relatórios
-    url: relatorio
+    url: /relatorio
   - title: Desenvolvedor
-    url: desenvolvedor
+    url: /desenvolvedor
   - title: Sobre
-    url: sobre
+    url: /sobre
