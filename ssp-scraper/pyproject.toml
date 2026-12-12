@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ssp-scraper"
+version = "0.1.0"
+description = "Coletor de estatísticas publicadas pela SSP-SP"
+requires-python = ">=3.10"
+dependencies = [
+    "openpyxl",
+    "pandas",
+    "playwright",
+    "requests",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=8"]
+
+[project.scripts]
+ssp-scraper = "ssp_scraper.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

@@ -8,7 +8,6 @@ menu_entry: Desenvolvedor
 		<div class="row">
 			<div class="col-sm-4 col-xs-12"></div>
 			<div class="col-sm-10 col-xs-12">
-				<h1></h1>
 				<p class="lead">
 					Todos os dados foram extraídos do <a href="http://www.ssp.sp.gov.br/transparenciassp/">site da SSP</a>
 					com o intuito de oferecer à sociedade um meio para visualizar a criminalidade na cidade de São Paulo e
@@ -17,23 +16,74 @@ menu_entry: Desenvolvedor
 				<p class="lead">
 					Caso queira contribuir com o projeto, clique no link "Edit me on GitHub" no canto
 					superior direito da página e você será redirecionado para o repositório GitHub do
-					projeto. Os códigos para gerar os dados estão no diretório <code>/assets</code> e
-					a descrição deles você pode ver a seguir:
+					projeto. O coletor da SSP-SP está no diretório <code>/ssp-scraper</code>.
 				</p>
 			</div>
 		</div>
-		{% for script in site.scripts %}
 		<div class="row">
 			<div class="col-lg-10 col-lg-offset-1">
-				<h2>
-					<a href="./assets/{{ script.title }}">{{ script.title }}</a>
-					{% for label in script.labels %}
-						<span class="badge">{{ label }}</span>
-					{% endfor %}
-				</h2>
-				{{ script.content }}
+				<h2>Coletor atual da SSP-SP</h2>
+				<p>
+					O coletor acessa a página de estatísticas da SSP-SP, localiza os links de planilhas
+					Excel e salva os dados extraídos em arquivos CSV intermediários. A preparação dos
+					arquivos finais para publicação no diretório <code>/data</code> será implementada
+					em uma etapa futura.
+				</p>
+				<ul>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/__main__.py' | relative_url }}"><code>__main__.py</code></a>:
+						ponto de entrada do coletor, executado com <code>python -m ssp_scraper</code>.
+					</li>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/scraper.py' | relative_url }}"><code>scraper.py</code></a>:
+						abre a página e coleta os links das planilhas.
+					</li>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/link_estatistica.py' | relative_url }}"><code>link_estatistica.py</code></a>:
+						modelo dos links encontrados.
+					</li>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/sanitizador_texto.py' | relative_url }}"><code>sanitizador_texto.py</code></a>:
+						prepara textos para uso em nomes de arquivos e diretórios.
+					</li>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/excel_processor.py' | relative_url }}"><code>excel_processor.py</code></a>:
+						baixa as planilhas e exporta suas abas de dados para CSV.
+					</li>
+					<li>
+						<a href="{{ '/ssp-scraper/src/ssp_scraper/pipeline.py' | relative_url }}"><code>pipeline.py</code></a>:
+						coordena a coleta e o processamento das planilhas.
+					</li>
+				</ul>
+				<h3>Instalação e execução</h3>
+				<p>
+					Requisitos: Python 3.10 ou superior e Chromium do Playwright.
+					As dependências e configurações do projeto estão em
+					<a href="{{ '/ssp-scraper/pyproject.toml' | relative_url }}"><code>pyproject.toml</code></a>.
+				</p>
+				<pre><code>cd ssp-scraper
+python -m pip install -e ".[test]"
+python -m playwright install chromium
+python -m ssp_scraper</code></pre>
+				<h3>Testes unitários</h3>
+				<p>Os testes ficam no diretório <code>ssp-scraper/tests</code> e não acessam o site da SSP-SP.</p>
+				<pre><code>cd ssp-scraper
+python -m pytest</code></pre>
+
+				<h2>Scripts antigos (obsoletos)</h2>
+				<p>
+					Os scripts abaixo foram mantidos apenas para consulta. Eles não fazem parte do
+					fluxo atual e não devem ser usados para gerar os dados publicados no mapa.
+				</p>
+				<ul>
+					<li><a href="{{ '/ssp-scraper/deprecated/fetch-datasets.py' | relative_url }}"><code>fetch-datasets.py</code></a></li>
+					<li><a href="{{ '/ssp-scraper/deprecated/generate-site-data.py' | relative_url }}"><code>generate-site-data.py</code></a></li>
+					<li><a href="{{ '/ssp-scraper/deprecated/generate-spatial-data.py' | relative_url }}"><code>generate-spatial-data.py</code></a></li>
+					<li><a href="{{ '/ssp-scraper/deprecated/normalize-datasets.py' | relative_url }}"><code>normalize-datasets.py</code></a></li>
+					<li><a href="{{ '/ssp-scraper/deprecated/prepare-data.sh' | relative_url }}"><code>prepare-data.sh</code></a></li>
+					<li><a href="{{ '/ssp-scraper/deprecated/wrangle-data.R' | relative_url }}"><code>wrangle-data.R</code></a></li>
+				</ul>
 			</div>
 		</div>
-		{% endfor %}
 	</div>
 </div>
