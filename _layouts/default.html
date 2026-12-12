@@ -5,20 +5,23 @@
 	<title>Mapa do crime na cidade de São Paulo</title>
 	<meta charset="utf-8" />
 	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="shortcut icon" type="image/x-icon" href="docs/images/favicon.ico" />
-	<script src="https://d3js.org/d3.v4.min.js"></script>
-	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.2.0/dist/leaflet.css" integrity="sha512-M2wvCLH6DSRazYeZRIm1JnYyh22purTM+FDB5CsyxtQJYeKq83arPe5wgbNmcFXGqiSH2XR8dT/fJISVA1r/zQ=="
-	 crossorigin="" />
-	<script src="https://unpkg.com/leaflet@1.2.0/dist/leaflet.js" integrity="sha512-lInM/apFSqyy1o6s89K4iQUKg6ppXEgsVxT35HbzUupEVRh2Eu9Wdl4tHj7dZO0s1uvplcYGmt3498TtHq+log=="
-	 crossorigin=""></script>
-	<link rel="stylesheet" href="css/MarkerCluster.css" />
-	<link rel="stylesheet" href="css/MarkerCluster.Default.css" />
-	<script src="js/leaflet.markercluster.js"></script>
-	<script src='https://api.mapbox.com/mapbox.js/plugins/leaflet-omnivore/v0.2.0/leaflet-omnivore.min.js'></script>
+	<link rel="shortcut icon" type="image/x-icon" href="{{ '/img/favicon.ico' | relative_url }}" />
+	<script src="https://cdn.jsdelivr.net/npm/d3@4.13.0/build/d3.min.js"
+		integrity="sha256-hYXbQJK4qdJiAeDVjjQ9G0D6A0xLnDQ4eJI9dkm7Fpk=" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+		integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous" />
+	<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+		integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
+	<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+		integrity="sha256-YU3qCpj/P06tdPBJGPax0bm6Q1wltfwjsho5TR4+TYc=" crossorigin="anonymous" />
+	<link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+		integrity="sha256-YSWCMtmNZNwqex4CEw1nQhvFub2lmU7vcCKP+XVwwXA=" crossorigin="anonymous" />
+	<script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"
+		integrity="sha256-Hk4dIpcqOSb0hZjgyvFOP+cEmDXUKKNE/tT542ZbNQg=" crossorigin="anonymous"></script>
 	<!-- PatternFly -->
-	<link rel="stylesheet" href="./css/patternfly.min.css">
-	<link rel="stylesheet" href="./css/patternfly-additions.min.css">
-	<link rel="stylesheet" href="./css/mapa-crime-sp.css">
+	<link rel="stylesheet" href="{{ '/css/patternfly.min.css' | relative_url }}">
+	<link rel="stylesheet" href="{{ '/css/patternfly-additions.min.css' | relative_url }}">
+	<link rel="stylesheet" href="{{ '/css/mapa-crime-sp.css' | relative_url }}">
 </head>
 
 <body>
@@ -30,7 +33,7 @@
 				<span class="icon-bar"></span>
 				<span class="icon-bar"></span>
 			</button>
-			<a class="navbar-brand" href="/">
+			<a class="navbar-brand" href="{{ '/' | relative_url }}">
 				<!--<img id="brand" src="./img/brand-alt.svg" alt="">-->
 			</a>
 			<h1 class="navbar-text">
@@ -50,9 +53,10 @@
 	</nav>
 	{{ content }}
 
-	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+		integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
 	<!-- PatternFly -->
-	<script src="./js/patternfly.min.js"></script>
+	<script src="{{ '/js/patternfly.min.js' | relative_url }}"></script>
 
 </body>
 

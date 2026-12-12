@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Mapa da Criminalidade de São Paulo
+menu_entry: Mapa
 ---
 <div class="container-fluid">
 	<div class="jumbotron">
@@ -26,10 +27,11 @@ title: Mapa da Criminalidade de São Paulo
 			<br />
 			<div class="row">
 				<div class="col-sm-10 col-xs-offset-2">
-					<div id="mapid" style="width: 800px; height: 600px;"></div>
+					<div id="mapid" aria-label="Mapa de ocorrências criminais de São Paulo"></div>
+					<p id="map-status" role="status" aria-live="polite">Carregando ocorrências...</p>
 				</div>
 			</div>
 		</div>
 	</div>
 </div>
-<script src="./js/map.js"></script>
+<script src="{{ '/js/map.js' | relative_url }}"></script>
