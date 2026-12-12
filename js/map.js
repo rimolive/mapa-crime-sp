@@ -89,6 +89,9 @@ d3.csv("data/massa.csv", function (error, rows) {
 			loadedCount += 1;
 		}
 	});
+	Object.keys(crimeLayers).forEach(function (type) {
+		crimeLayers[type].addTo(mymap);
+	});
 	L.control.layers(null, crimeLayers).addTo(mymap);
 	mapStatus.textContent = loadedCount + " ocorrências carregadas.";
 });

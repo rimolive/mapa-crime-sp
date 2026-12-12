@@ -40,7 +40,7 @@ for (const item of navigationItems) {
 	});
 }
 
-test("loads the map data and renders selected crime markers", async ({ page }) => {
+test("loads the map data and renders crime markers by default", async ({ page }) => {
 	const pageErrors = [];
 	let successfulTileResponses = 0;
 	page.on("pageerror", (error) => pageErrors.push(error.message));
@@ -56,11 +56,11 @@ test("loads the map data and renders selected crime markers", async ({ page }) =
 	await expect(page.locator(".leaflet-control-layers")).toBeVisible();
 	await expect.poll(() => successfulTileResponses).toBeGreaterThan(0);
 
-	await page.locator(".leaflet-control-layers-toggle").click();
 	const vehicleTheftLayer = page
 		.locator(".leaflet-control-layers-overlays label")
-		.filter({ hasText: "Furto de Veículo" });
-	await vehicleTheftLayer.locator("input").check();
+		.filter({ hasText: "Furto de Veículo" })
+		.locator("input");
+	await expect(vehicleTheftLayer).toBeChecked();
 	await expect.poll(() => page.locator("#mapid .leaflet-marker-icon").count()).toBeGreaterThan(0);
 	expect(pageErrors).toEqual([]);
 });
