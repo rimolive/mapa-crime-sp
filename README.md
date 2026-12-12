@@ -41,3 +41,9 @@ Para executar os testes em modo interativo:
 ```sh
 npm run test:ui
 ```
+
+Publicação no GitHub Pages
+--------------------------
+O site é compilado e publicado pelo workflow `.github/workflows/pages.yml`. Nas
+configurações do repositório, defina Pages > Build and deployment > Source como
+GitHub Actions para usar esse workflow.
